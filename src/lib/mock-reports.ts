@@ -56,3 +56,7 @@ export const MOCK_REPORTS: EvaluationReport[] = [
 export function getMockReports(): EvaluationReport[] {
   return MOCK_REPORTS;
 }
+
+export function getMockReportById(reportId: string): EvaluationReport | null {
+  return MOCK_REPORTS.find((report) => report.reportId === reportId) ?? null;
+}

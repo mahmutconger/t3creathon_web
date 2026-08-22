@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { EvaluationReport } from "@/lib/mock-reports";
 import { formatDate } from "@/lib/format";
 import { StatusBadge } from "./status-badge";
@@ -80,9 +81,16 @@ export function ReportDetail({ report }: ReportDetailProps) {
           <h3 className="text-sm font-bold text-foreground">AI-Assisted Score Summary</h3>
           <p className="mt-2 text-sm text-muted">
             {report.status === "analyzed"
-              ? "Score breakdown and rubric alignment will be displayed here once the evaluation engine module is connected."
+              ? "Confidence scores, findings, and the AI 4th Eye suggestion are ready for review."
               : "This report is queued for AI-assisted analysis. Scoring will appear here once processing completes."}
           </p>
+          <Link
+            href={`/dashboard/referee/${report.reportId}`}
+            data-testid="open-analysis-link"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          >
+            Open AI Analysis Report <span aria-hidden="true">→</span>
+          </Link>
         </section>
         <section className="rounded-xl border border-border p-4">
           <h3 className="text-sm font-bold text-foreground">Referee Notes</h3>
