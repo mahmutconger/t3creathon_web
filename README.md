@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yapay Zekâ Destekli Yarışma Değerlendirme Sistemi
 
-## Getting Started
+Teknoloji yarışmalarına gönderilen proje raporlarını ön incelemeden geçirip hakeme sunan web uygulaması prototipi. T3 Creathon için ekip projesi olarak geliştirildi. Son kararı her zaman hakem verir.
 
-First, run the development server:
+## Roller
+
+| Rol | Yapabildikleri |
+|---|---|
+| Yarışma yöneticisi | Değerlendirme ölçütlerini tanımlama, rapor yükleme |
+| Hakem | Raporları ve ön analizi inceleme, nihai kararı verme |
+| Yarışmacı | Rapor durumunu ve geri bildirimi görüntüleme |
+| Değerlendirme yöneticisi | Sayfası henüz yer tutucu |
+
+## Projenin durumu
+
+- Arayüz örnek veriyle çalışır, henüz arka uca bağlı değildir.
+- Arka uçta JWT ile giriş, rol denetimi, rapor yükleme, ölçütler ve hakem kararı uçları vardır.
+- Yapay zekâ analizi örnek sonuç üretir (`backend/app/services/ai.py`), gerçek bir model kullanılmaz.
+
+## Teknolojiler
+
+- **Arayüz:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, Zustand, React Hook Form, Zod
+- **Arka uç:** FastAPI, SQLAlchemy, SQLite, PyJWT, bcrypt
+- **Test:** Jest, Testing Library, pytest
+
+## Kurulum
+
+Arayüz, <http://localhost:3000> adresinde açılır:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Arka uç, <http://localhost:8000/docs> adresinde API belgelerini sunar:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate    # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+İlk açılışta örnek kullanıcılar ve kategoriler oluşturulur.
 
-## Learn More
+> **Uyarı:** Örnek kullanıcı parolaları ve JWT anahtarı kaynak kodda yer alır. Bu sürüm yalnızca yerel geliştirme içindir, bu haliyle yayına alınmamalıdır.
 
-To learn more about Next.js, take a look at the following resources:
+## Testler
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test                              # Arayüz
+cd backend && python -m pytest        # Arka uç
+```
